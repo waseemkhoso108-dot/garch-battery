@@ -4,18 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "garch-battery"
-version = "0.1.0"
-description = "Fit a battery of GARCH-family volatility specifications, rank them, run a Model Confidence Set, Diebold-Mariano pairwise tests, and backtest Value-at-Risk -- in one function call."
+version = "0.2.0"
+description = "Fit a battery of GARCH-family volatility specifications (including DCC-GARCH for multiple assets), rank them, run a Model Confidence Set, Diebold-Mariano pairwise tests, and backtest Value-at-Risk -- in one function call."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "M Rafique Doudpoto" }]
-keywords = ["garch", "volatility", "econometrics", "model-confidence-set", "value-at-risk", "time-series", "finance"]
+keywords = ["garch", "dcc-garch", "volatility", "econometrics", "model-confidence-set", "value-at-risk", "time-series", "finance", "monte-carlo"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dependencies = [
@@ -24,19 +30,30 @@ dependencies = [
     "scipy>=1.10",
     "arch>=6.0",
     "statsmodels>=0.14",
+    "joblib>=1.3",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "pytest-cov", "matplotlib>=3.7", "requests>=2.30"]
+dev = ["pytest>=7.0", "pytest-cov", "matplotlib>=3.7", "requests>=2.30", "ruff>=0.5"]
 plot = ["matplotlib>=3.7"]
+docs = ["mkdocs>=1.6", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.25"]
 
 [project.urls]
 Homepage = "https://github.com/waseemkhoso108-dot/garch-battery"
 Repository = "https://github.com/waseemkhoso108-dot/garch-battery"
 Issues = "https://github.com/waseemkhoso108-dot/garch-battery/issues"
+Documentation = "https://waseemkhoso108-dot.github.io/garch-battery/"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from garch_battery import fit_battery
 from garch_battery.specifications import SPEC_REGISTRY
@@ -21,11 +22,8 @@ def test_ranking_is_sorted_ascending(simulated_garch_returns):
 
 def test_ranking_rejects_bad_criterion(simulated_garch_returns):
     result = fit_battery(simulated_garch_returns)
-    try:
+    with pytest.raises(ValueError):
         result.ranking(by="not_a_real_criterion")
-        assert False, "expected a ValueError"
-    except ValueError:
-        pass
 
 
 def test_best_model_matches_top_of_ranking(simulated_garch_returns):

@@ -1,0 +1,52 @@
+site_name: garch-battery
+site_description: A 20-model GARCH battery with Model Confidence Set, Diebold-Mariano tests, VaR backtesting, and DCC-GARCH.
+site_url: https://waseemkhoso108-dot.github.io/garch-battery/
+repo_url: https://github.com/waseemkhoso108-dot/garch-battery
+repo_name: waseemkhoso108-dot/garch-battery
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            docstring_style: numpy
+            merge_init_into_class: true
+
+nav:
+  - Home: index.md
+  - Methodology: methodology.md
+  - API reference:
+      - fit_battery: api/battery.md
+      - run_battery: api/pipeline.md
+      - Model Confidence Set: api/mcs.md
+      - Diebold-Mariano: api/dm_test.md
+      - VaR backtest: api/var_backtest.md
+      - Walk-forward: api/walk_forward.md
+      - DCC-GARCH: api/dcc_garch.md
+      - Monte Carlo validation: api/validation.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables

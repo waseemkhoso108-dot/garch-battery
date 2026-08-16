@@ -71,10 +71,12 @@ def run_battery(
     mean: str = "Constant",
     test_size: int = 250,
     mcs_alpha: float = 0.10,
+    mcs_statistic: str = "Tmax",
     var_alpha: float = 0.05,
     n_boot: int = 1000,
     seed: int | None = 0,
     var_backtest_models: str = "mcs",
+    n_jobs: int = 1,
 ) -> BatteryReport:
     """Fit the battery, rank it, and stress-test the survivors.
 
@@ -91,6 +93,8 @@ def run_battery(
         bootstrap-based MCS p-values to be meaningful.
     mcs_alpha:
         Significance level for the Model Confidence Set.
+    mcs_statistic:
+        ``"Tmax"`` (default) or ``"TR"`` -- see :func:`garch_battery.mcs.model_confidence_set`.
     var_alpha:
         VaR coverage level (0.05 -> 5% VaR).
     n_boot:
@@ -98,18 +102,21 @@ def run_battery(
     var_backtest_models:
         Which models to run the VaR backtest on: ``"mcs"`` (the surviving
         set, default), ``"all"``, or ``"best"`` (lowest-AIC model only).
+    n_jobs:
+        Number of parallel workers for fitting the battery (joblib). 1
+        (default) fits sequentially; -1 uses all available cores.
     """
     if specs is None:
         specs = default_specifications()
     if test_size >= len(returns):
         raise ValueError("test_size must be smaller than the number of observations")
 
-    battery = fit_battery(returns, specs=specs, mean=mean)
+    battery = fit_battery(returns, specs=specs, mean=mean, n_jobs=n_jobs)
     if not battery.successful():
         raise RuntimeError("every specification in the battery failed to converge")
 
     loss_matrix, forecasts = build_loss_matrix(battery, test_size=test_size)
-    mcs = model_confidence_set(loss_matrix, alpha=mcs_alpha, n_boot=n_boot, seed=seed)
+    mcs = model_confidence_set(loss_matrix, alpha=mcs_alpha, n_boot=n_boot, seed=seed, statistic=mcs_statistic)
     dm_matrix = pairwise_dm_matrix(loss_matrix)
 
     if var_backtest_models == "mcs":

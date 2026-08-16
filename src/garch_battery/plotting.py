@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from garch_battery.dcc_garch import DCCResult
 from garch_battery.pipeline import BatteryReport
 
 
@@ -53,5 +54,19 @@ def plot_var_backtest(report: BatteryReport, model: str, ax=None):
         f"{bt.n_violations}/{bt.n_obs} violations ({bt.violation_rate:.2%})"
     )
     ax.legend()
+    ax.figure.tight_layout()
+    return ax
+
+
+def plot_dynamic_correlation(result: DCCResult, asset_1: str, asset_2: str, ax=None):
+    import matplotlib.pyplot as plt
+
+    corr = result.pairwise_correlation(asset_1, asset_2)
+    if ax is None:
+        _, ax = plt.subplots(figsize=(10, 3.5))
+    ax.plot(corr.index, corr.to_numpy(), color="#4C72B0", linewidth=1.0)
+    ax.axhline(0, color="black", linewidth=0.5)
+    ax.set_ylim(-1, 1)
+    ax.set_title(f"DCC-GARCH: conditional correlation, {asset_1} vs {asset_2}")
     ax.figure.tight_layout()
     return ax

@@ -1,3 +1,5 @@
+import pytest
+
 from garch_battery import run_battery
 
 
@@ -24,11 +26,8 @@ def test_run_battery_end_to_end(simulated_garch_returns):
 
 
 def test_run_battery_rejects_test_size_too_large(simulated_garch_returns):
-    try:
+    with pytest.raises(ValueError):
         run_battery(simulated_garch_returns, test_size=len(simulated_garch_returns) + 1)
-        assert False, "expected a ValueError"
-    except ValueError:
-        pass
 
 
 def test_report_save_writes_csv_files(tmp_path, simulated_garch_returns):

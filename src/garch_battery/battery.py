@@ -8,6 +8,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 
 from garch_battery.specifications import Specification, default_specifications
 
@@ -82,6 +83,7 @@ def fit_battery(
     mean: str = "Constant",
     rescale: bool = True,
     show_warning: bool = False,
+    n_jobs: int = 1,
 ) -> BatteryResult:
     """Fit every specification in ``specs`` (default: the full 20-model battery)
     on ``returns`` and collect AIC/BIC/log-likelihood for each.
@@ -103,6 +105,15 @@ def fit_battery(
         If True (default), returns are internally rescaled to have a sample
         standard deviation near 1-10 before fitting (as `arch` recommends),
         and parameters are reported on the *original* scale.
+    n_jobs:
+        Number of specifications to fit in parallel (joblib, threading
+        backend). 1 (default) fits sequentially. For a single battery of
+        20 fast fits on a typical-length series, thread/process overhead
+        usually exceeds any GIL-release benefit from `arch`'s optimizer --
+        measure before relying on this for a single `fit_battery` call.
+        Where parallelism actually pays off is fitting *many* batteries at
+        once (e.g. :func:`garch_battery.validation.run_monte_carlo_validation`,
+        which parallelizes across independent replications instead).
     """
     if specs is None:
         specs = default_specifications()
@@ -117,9 +128,12 @@ def fit_battery(
             scale = target / std
     scaled_returns = returns * scale
 
-    fits: list[SpecFit] = []
-    for spec in specs:
-        fits.append(_fit_one(spec, scaled_returns, mean, scale, show_warning))
+    if n_jobs == 1:
+        fits = [_fit_one(spec, scaled_returns, mean, scale, show_warning) for spec in specs]
+    else:
+        fits = Parallel(n_jobs=n_jobs, prefer="threads")(
+            delayed(_fit_one)(spec, scaled_returns, mean, scale, show_warning) for spec in specs
+        )
 
     return BatteryResult(returns=returns, fits=fits)
 

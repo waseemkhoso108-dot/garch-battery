@@ -24,7 +24,7 @@ class ForecastSeries:
     name: str
     mean: pd.Series
     variance: pd.Series
-    dist_quantile_fn: "callable"  # (alpha) -> float, quantile of standardized innovations
+    dist_quantile_fn: callable  # (alpha) -> float, quantile of standardized innovations
 
 
 def one_step_forecasts(fit: SpecFit, n_total: int, test_size: int) -> ForecastSeries | None:

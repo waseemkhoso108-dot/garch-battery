@@ -1,7 +1,7 @@
 import numpy as np
+import pandas as pd
 
 from garch_battery.dm_test import diebold_mariano, pairwise_dm_matrix
-import pandas as pd
 
 
 def test_dm_test_is_antisymmetric():
@@ -40,6 +40,6 @@ def test_pairwise_matrix_has_all_combinations():
     loss = pd.DataFrame(rng.gamma(2.0, 1.0, size=(200, 4)), columns=["A", "B", "C", "D"])
     dm = pairwise_dm_matrix(loss)
     assert len(dm) == 4 * 3 // 2
-    pairs = set(zip(dm["model_1"], dm["model_2"]))
+    pairs = set(zip(dm["model_1"], dm["model_2"], strict=True))
     assert ("A", "B") in pairs
     assert ("C", "D") in pairs
