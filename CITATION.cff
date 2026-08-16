@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "garch-battery: a 20-model GARCH specification battery with Model Confidence Set, Diebold-Mariano, and VaR backtesting"
+type: software
+authors:
+  - family-names: "Doudpoto"
+    given-names: "M Rafique"
+version: 0.1.0
+date-released: 2026-08-16
+url: "https://github.com/waseemkhoso108-dot/garch-battery"
+license: MIT
+keywords:
+  - GARCH
+  - volatility
+  - econometrics
+  - model confidence set
+  - value at risk

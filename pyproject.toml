@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garch-battery"
+version = "0.1.0"
+description = "Fit a battery of GARCH-family volatility specifications, rank them, run a Model Confidence Set, Diebold-Mariano pairwise tests, and backtest Value-at-Risk -- in one function call."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "M Rafique Doudpoto" }]
+keywords = ["garch", "volatility", "econometrics", "model-confidence-set", "value-at-risk", "time-series", "finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "arch>=6.0",
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "matplotlib>=3.7", "requests>=2.30"]
+plot = ["matplotlib>=3.7"]
+
+[project.urls]
+Homepage = "https://github.com/waseemkhoso108-dot/garch-battery"
+Repository = "https://github.com/waseemkhoso108-dot/garch-battery"
+Issues = "https://github.com/waseemkhoso108-dot/garch-battery/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
